@@ -226,8 +226,9 @@
 <script type="text/javascript">document.documentElement.classList.add('section-page', 'section-' + {{section.id}})</script>
 <script>
 
-	const AUTHORIZED_SEGMENT_IDS = [12513489179791, 26978513566748];
-	const SIDEAPP_ID = 1241898;
+	const AUTHORIZED_SEGMENT_IDS = [12513489179791, 26978513566748]; //세그먼트: KB_Editor, EZ Notifier(공지 팝업창) Admins 
+	// const SIDEAPP_ID = 1319498; //EZ Notifier 앱 ID
+  const SIDEAPP_ID = Number("{{settings.ez_notifier_app_id}}");
 	const USER_CACHE_KEY = "hmg_user_cache";
 	const USER_TTL_MS = 2 * 60 * 1000;
   let currentUserEmail = '';
@@ -302,6 +303,7 @@
 	}
 
 	async function notifySideapp(articleId, sectionId, event, { userSegmentId, promoted, draft }) {
+    if (!SIDEAPP_ID) { console.error("[popup-controller] EZ Notifier 앱 ID 미설정"); return; }
 		const csrfToken = await getCsrfToken();
 		const payload = {
 			app_id: SIDEAPP_ID,
