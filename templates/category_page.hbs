@@ -197,7 +197,7 @@
     </div>
 
     {{! Sidebar }}
-    <aside class="relative lg:col-4{{#is settings.category_sidebar 'none'}}{{~#isnt settings.cta_style 'sidebar'}} hidden{{/isnt}}{{/is}}">
+    <aside class="relative lg:col-4{{#is settings.category_sidebar 'none'}} hidden{{/is}}">
 
       {{! Sidebar navigation }}
       {{~#isnt settings.category_sidebar 'none'}}
@@ -207,31 +207,10 @@
         </div>
       {{/isnt~}}
 
-      {{! Call-to-action }}
-      {{~#is settings.cta_style 'sidebar'}}
-        {{~#isnt settings.cta_location 'home'}}
-          <div
-            data-element="template"
-            data-template="call-to-action">
-          </div>
-        {{/isnt~}}
-      {{/is~}}
     </aside>
 
   </div> {{! /.row }}
 </div> {{! /#page-container }}
-
-{{! Call-to-action }}
-{{~#isnt settings.cta_style 'none'}}
-  {{~#isnt settings.cta_style 'sidebar'}}
-    {{~#isnt settings.cta_location 'home'}}
-      <div
-        data-element="template"
-        data-template="call-to-action">
-      </div>
-    {{/isnt~}}
-  {{/isnt~}}
-{{/isnt~}}
 
 <script type="text/javascript">document.documentElement.classList.add('category-page', 'category-' + {{category.id}})</script>
 
