@@ -16100,6 +16100,10 @@ a:hover .icon-circle {
   max-width: 100%;
 }
 
+.popup-body img {
+	height: 100%;
+}
+
 .popup-footer {
   display: flex;
   position: sticky;
