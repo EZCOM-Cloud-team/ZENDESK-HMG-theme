@@ -1,7 +1,7 @@
 {
   "name": "Kia Help Center Theme",
   "author": "Zenplates",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "api_version": 3,
   "default_locale": "en-us",
   "settings": [
@@ -2229,6 +2229,13 @@
           "description": "follow_section_description",
           "label": "follow_section_label",
           "value": true
+        },
+        {
+          "identifier": "ez_notifier_app_id",
+          "type": "text",
+          "label": "ez_notifier_app_id_label",
+          "description": "ez_notifier_app_id_description",
+          "value": "1319498"
         }
       ]
     },
