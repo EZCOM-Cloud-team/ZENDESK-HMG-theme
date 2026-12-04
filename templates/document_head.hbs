@@ -35,9 +35,6 @@
       {{#isnt settings.content_block_style 'none'}}
       .hero .svg-shape { fill: {{settings.bg_color_content_blocks}}; }
       {{/isnt}}
-      {{#isnt settings.custom_block_style 'none'}}
-      .hero .svg-shape { fill: {{settings.bg_color_custom_blocks}}; }
-      {{/isnt}}
       {{~#is settings.notification_location 'home'}}
         {{~#if settings.notification_content}}
           .hero .svg-shape { fill: {{settings.bg_color}}; }

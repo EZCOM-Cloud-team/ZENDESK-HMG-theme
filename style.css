@@ -3056,14 +3056,7 @@ html[dir="rtl"] .notification-left-aligned {
   padding: 1rem 1.5rem;
 }
 
-.cta {
-  background-color: $bg_color_cta;
-  color: $color_text_cta;
-}
 
-.cta h3 {
-  color: $color_heading_cta;
-}
 
 .hero {
   position: relative;
@@ -6558,9 +6551,6 @@ html[dir="rtl"] .notification-left-aligned {
   background-color: $bg_color_notification;
 }
 
-.bg-custom-blocks {
-  background-color: $bg_color_custom_blocks;
-}
 
 .bg-content-blocks {
   background-color: $bg_color_content_blocks;

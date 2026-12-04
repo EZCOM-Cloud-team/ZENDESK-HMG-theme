@@ -116,17 +116,6 @@
         {{/if~}}
       {{/is~}}
 
-      {{! Custom blocks }}
-      {{#isnt settings.custom_block_style 'none'}}
-        <div class="custom-blocks bg-custom-blocks" id="custom-blocks">
-          <script type="text/javascript">
-            ready(function() {
-              Util.renderTemplate(document.getElementById('custom-blocks'), 'custom-blocks', Theme.customBlocks);
-            })
-          </script>
-        </div>
-      {{/isnt}}
-
       {{! Content (category/section) blocks }}
       {{#isnt settings.content_block_style 'none'}}
         <div class="content-blocks bg-content-blocks" id="content-blocks">
@@ -534,16 +523,6 @@
         {{/isnt}}
       {{/is}}
 
-      {{! Call-to-action }}
-      {{~#is settings.cta_style 'sidebar'}}
-        {{~#isnt settings.cta_location 'internal'}}
-          <div
-            data-element="template"
-            data-template="call-to-action">
-          </div>
-        {{/isnt~}}
-      {{/is~}}
-
     </aside>
 
   </div> {{! /.row }}
@@ -592,29 +571,6 @@
       {{/is~}}
     </div>
   </div>
-{{/isnt~}}
-
-{{! Contact blocks }}
-{{#isnt settings.contact_block_style 'none'}}
-  <div class="contact-blocks" id="contact-blocks">
-    <script type="text/javascript">
-      ready(function() {
-        Util.renderTemplate(document.getElementById('contact-blocks'), 'contact-blocks', Theme.contactBlocks);
-      })
-    </script>
-  </div>
-{{/isnt}}
-
-{{! Call-to-action }}
-{{~#isnt settings.cta_style 'none'}}
-  {{~#isnt settings.cta_style 'sidebar'}}
-    {{~#isnt settings.cta_location 'internal'}}
-      <div
-        data-element="template"
-        data-template="call-to-action">
-      </div>
-    {{/isnt~}}
-  {{/isnt~}}
 {{/isnt~}}
 
 {{! 팝업 공지사항 }}
