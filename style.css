@@ -16178,46 +16178,6 @@ a:hover .icon-circle {
 	color: #ca3500;
 }
 
-.popup-controller {
-	display: none;
-	cursor: pointer;
-}
-
-/* 브랜드별 공지 섹션에서만 popup-controller 노출 */
-/* Hyundai */
-.section-26370097561500 .popup-controller.is-authorized, /* app_update_notice, ko */
-.section-26369793251740 .popup-controller.is-authorized, /* app_update_notice, eu */
-.section-26370096928156 .popup-controller.is-authorized, /* operation_event_notice, ko */
-.section-26369827063964 .popup-controller.is-authorized, /* operation_event_notice, eu */
-.section-26370119435548 .popup-controller.is-authorized, /* operation_issue_report, ko */
-.section-26369794512412 .popup-controller.is-authorized, /* operation_issue_report, eu */
-.section-28517479952028 .popup-controller.is-authorized, /* faq, ko */
-.section-28517514316316 .popup-controller.is-authorized /* faq, eu */ {
-	display: inline-block;
-}
-
-.popup-off {
-	display: flex;
-	width: 36px;
-	height: 36px;
-	padding: 8px 8px 0 8px;
-	flex-direction: column;
-	align-items: center;
-	border-radius: 10px;
-	background: #ffedd4;
-}
-
-.popup-on {
-	display: flex;
-	width: 36px;
-	height: 36px;
-	padding: 8px 8px 0 8px;
-	flex-direction: column;
-	align-items: center;
-	border-radius: 10px;
-	background: #f3f4f6;
-}
-
 @media (max-width: 600px) {
 	.popup {
 		min-width: 90vw;
