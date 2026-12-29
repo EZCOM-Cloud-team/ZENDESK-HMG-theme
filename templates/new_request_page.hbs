@@ -76,6 +76,13 @@
 
 <script type="text/javascript">document.documentElement.classList.add('new-request-page')</script>
 
+{{!-- Access Permission Request: 브랜드별 권역 안내 원본. 현재 브랜드의 것만 JS가 권한 요청 유형 필드 아래에 복사해 보여준다. --}}
+<div id="region-guide-source" hidden>
+  <div data-brand="hyundai">{{dc 'hmg_region_guide_hyundai'}}</div>
+  <div data-brand="kia">{{dc 'hmg_region_guide_kia'}}</div>
+  <div data-brand="genesis">{{dc 'hmg_region_guide_genesis'}}</div>
+</div>
+
 {{!-- Access Permission Request 관련 로직 --}}
 <script defer src="{{asset 'access-permission-request.js'}}" data-signed-in="{{signed_in}}"></script>
 
