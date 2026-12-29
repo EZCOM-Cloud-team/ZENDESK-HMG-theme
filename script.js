@@ -389,17 +389,19 @@
     return priority;
   }
 
-  function positionPopups(popups, centerX, centerY) {
-    let scaleValue = 1;
-    let offsetY = 0;
-    Array.from(popups)
+  // 계단식으로 보여줄 최대 팝업 수. 초과분은 숨겨 두고, 앞 팝업을 닫으면 순서대로 나타난다.
+  const POPUP_STACK_LIMIT = 5;
+
+  // 현재 표시 중인(.show) 팝업만 배치한다. DOM의 마지막 팝업이 맨 앞(화면 중앙)에 온다.
+  function layoutPopups() {
+    Array.from(document.querySelectorAll(".popup.show"))
       .reverse()
-      .forEach((popup) => {
-        popup.style.left = `${centerX}px`;
-        popup.style.top = `${centerY - offsetY}px`;
-        popup.style.transform = `translate(-50%, -50%) scale(${scaleValue})`;
-        scaleValue -= 0.05;
-        offsetY += 30;
+      .forEach((popup, index) => {
+        const depth = Math.min(index, POPUP_STACK_LIMIT - 1);
+        popup.style.left = "50%";
+        popup.style.top = `calc(50% - ${depth * 30}px)`;
+        popup.style.transform = `translate(-50%, -50%) scale(${1 - depth * 0.05})`;
+        popup.style.visibility = index < POPUP_STACK_LIMIT ? "visible" : "hidden";
       });
   }
 
@@ -441,11 +443,6 @@
     );
     sortedPopups.forEach((popup) => popupOverlay.appendChild(popup));
 
-    const centerX = window.innerWidth / 2;
-    const centerY = window.innerHeight / 2;
-
-    positionPopups(sortedPopups, centerX, centerY);
-
     const checkAllPopupClosed = () => {
       if (!Array.from(popups).some((p) => p.classList.contains("show"))) {
         popupOverlay.classList.remove("show");
@@ -465,6 +462,7 @@
       });
     };
     checkPopupAllowed();
+    layoutPopups();
 
     const btns = document.querySelectorAll(".btn-popup-check");
 
@@ -490,20 +488,7 @@
 
         popup.classList.remove("show");
         checkAllPopupClosed();
-
-        let scaleValue = 1;
-        let offsetY = 0;
-        Array.from(document.querySelectorAll(".popup"))
-          .reverse()
-          .forEach((p) => {
-            if (p.classList.contains("show")) {
-              p.style.left = `${centerX}px`;
-              p.style.top = `${window.innerHeight / 2 - offsetY}px`;
-              p.style.transform = `translate(-50%, -50%) scale(${scaleValue})`;
-              scaleValue -= 0.05;
-              offsetY += 30;
-            }
-          });
+        layoutPopups();
       });
     });
   }
